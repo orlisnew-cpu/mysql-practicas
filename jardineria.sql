@@ -107,3 +107,25 @@ CREATE TABLE Pagos (
 --1. Lista todos los clientes.
 SELECT *
 FROM Clientes;
+--2.Busca todas las oficinas.
+	SELECT *
+	FROM Oficinas;
+--3.Consulta los nombres y apellidos de los empleados.
+	SELECT Nombre,Apellido1,Apellido2
+	FROM  Empleados;
+--4.Consulta la fecha de pago y la cantidad de todos los pagos.
+	SELECT FechaPago,Cantidad
+	FROM  Pagos;
+--5.Consulta el nombre completo de los empleados (debe aparecer como una sola columna).
+	SELECT  CONCAT(Nombre,'	',Apellido1,'	',Apellido2) as junto
+	FROM Empleados;
+--6.Consulta el nombre de los productos y su precio de venta.
+--7.Obtén todos los empleados que se apelliden LOPEZ
+--8.Lista todos los empleados cuyo nombre completo (con apellidos) sea CARLOS SORIA BALE
+--9.Consulta los clientes cuyo contacto se llame LUIS, y no se apellide JIMENEZ.
+--10.¿Cómo se llaman y cuánto cuestan los productos de los que tenemos menos de 100 unidades?
+--11.¿Qué productos cuestan 5€?
+--12.Busca los productos de la gama HERRAMIENTAS, que cuesten menos de 2,50€, y cuyo proveedor empiece por C.
+--13.¿Qué productos se pueden pagar exactamente utilizando solo monedas de 2€?
+--14.Se considera que un producto es barato si cuesta menos de 1 €, y caro si cuesta más de 20€. ¿Cuáles son estos productos?
+--15.Busca todos los productos de las gamas HERRAMIENTAS, ORNAMENTALES y FRUTALES.
