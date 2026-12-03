@@ -117,15 +117,47 @@ FROM Clientes;
 	SELECT FechaPago,Cantidad
 	FROM  Pagos;
 --5.Consulta el nombre completo de los empleados (debe aparecer como una sola columna).
-	SELECT  CONCAT(Nombre,'	',Apellido1,'	',Apellido2) as junto
+	SELECT  CONCAT(Nombre,' ',Apellido1,' ',Apellido2) as junto
 	FROM Empleados;
 --6.Consulta el nombre de los productos y su precio de venta.
+	SELECT Nombre,PrecioVenta
+	FROM Productos;
 --7.Obtén todos los empleados que se apelliden LOPEZ
+	SELECT *
+	FROM Empleados
+	WHERE Apellido1='LOPEZ' OR Apellido2='LOPEZ';
 --8.Lista todos los empleados cuyo nombre completo (con apellidos) sea CARLOS SORIA BALE
+	SELECT *
+	FROM Empleados
+	WHERE Nombre='CARLOS' AND Apellido1='SORIA' AND Apellido2='BALE';
 --9.Consulta los clientes cuyo contacto se llame LUIS, y no se apellide JIMENEZ.
+	SELECT *
+	FROM Clientes
+	WHERE  NombreContacto='LUIS' AND ApellidoContacto !='JIMENEZ';
 --10.¿Cómo se llaman y cuánto cuestan los productos de los que tenemos menos de 100 unidades?
+	SELECT Nombre,PrecioVenta
+	FROM Productos
+	WHERE  CantidadEnStock<100;
+	
 --11.¿Qué productos cuestan 5€?
+	SELECT Nombre
+	FROM Productos
+	WHERE PrecioVenta=5;
 --12.Busca los productos de la gama HERRAMIENTAS, que cuesten menos de 2,50€, y cuyo proveedor empiece por C.
+	SELECT *
+	FROM Productos
+	WHERE Gama='HERRAMIENTAS' AND PrecioVenta<2.50 AND Proveedor  LIKE 	'C%';
 --13.¿Qué productos se pueden pagar exactamente utilizando solo monedas de 2€?
+	SELECT Nombre
+	FROM Productos
+	WHERE PrecioVenta%2=0;	
 --14.Se considera que un producto es barato si cuesta menos de 1 €, y caro si cuesta más de 20€. ¿Cuáles son estos productos?
+	SELECT Nombre,
+	(CASE WHEN PrecioVenta<1 THEN 'barato'
+		WHEN PrecioVenta>20 THEN 	'caro'
+		ELSE 'NORMIE'
+		END)AS CONSIDERACAO
+		FROM Productos
+		WHERE PrecioVenta NOT BETWEEN 1 AND 20;
+	
 --15.Busca todos los productos de las gamas HERRAMIENTAS, ORNAMENTALES y FRUTALES.
